@@ -1,0 +1,453 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Styles */
+.app-header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+  z-index: 1000;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.instructions-btn, .analysis-toggle {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.instructions-btn:hover, .analysis-toggle:hover {
+  background-color: #2980b9;
+}
+
+.instructions {
+  background-color: #f8f9fa;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #dee2e6;
+  font-size: 0.9rem;
+  color: #495057;
+  flex-shrink: 0;
+}
+
+/* Main Content Layout */
+.app-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Full-page PDF Layout */
+.pdf-fullpage {
+  flex: 1;
+  position: relative;
+  background: #f8f9fa;
+}
+
+/* Slide-out Analysis Panel */
+.analysis-slide-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 500px;
+  background: white;
+  box-shadow: -4px 0 16px rgba(0,0,0,0.1);
+  z-index: 100;
+  overflow-y: auto;
+  border-left: 1px solid #dee2e6;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Split-screen Layout (Alternative) */
+.left-panel {
+  flex: 1;
+  border-right: 1px solid #dee2e6;
+  overflow: auto;
+  background-color: #f8f9fa;
+}
+
+.right-panel {
+  width: 450px;
+  min-width: 450px;
+  overflow: auto;
+  background-color: white;
+  box-shadow: -2px 0 4px rgba(0,0,0,0.1);
+}
+
+/* PDF Viewer Styles */
+.pdf-viewer {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pdf-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.pdf-controls button {
+  padding: 0.5rem 1rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.pdf-controls button:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.pdf-controls button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.pdf-controls .goto-target {
+  background-color: #27ae60;
+}
+
+.pdf-controls .goto-target:hover {
+  background-color: #219a52;
+}
+
+.pdf-controls span {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.pdf-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+}
+
+/* Analysis Panel Styles */
+.analysis-panel {
+  padding: 1.5rem;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.analysis-panel h2 {
+  color: #2c3e50;
+  border-bottom: 3px solid #3498db;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.content-section {
+  background: #f8f9fa;
+  padding: 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border-left: 4px solid #3498db;
+}
+
+.content-section p {
+  line-height: 1.6;
+  color: #495057;
+}
+
+.findings-section, .evidence-section {
+  margin-bottom: 2rem;
+}
+
+.findings-section h3, .evidence-section h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 0.5rem;
+}
+
+.finding-item, .evidence-item {
+  background: #f8f9fa;
+  padding: 1.25rem;
+  margin: 0.75rem 0;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.finding-item:hover, .evidence-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.finding-item p {
+  line-height: 1.6;
+  color: #495057;
+}
+
+.citation {
+  margin-left: 0.5rem;
+  color: #e74c3c;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.citation:hover {
+  color: #c0392b;
+}
+
+.evidence-item .reference {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.quote {
+  font-style: italic;
+  color: #7f8c8d;
+  line-height: 1.5;
+  padding-left: 1rem;
+  border-left: 2px solid #bdc3c7;
+}
+
+/* Status and Highlight Styles */
+.highlight-status {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #27ae60;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.clear-btn {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.clear-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* React PDF Styles (safe even if unused) */
+.react-pdf__Page {
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 4px;
+}
+
+.react-pdf__Page__canvas {
+  border-radius: 4px;
+  max-width: 100%;
+  height: auto;
+}
+
+.react-pdf__Page__textContent mark {
+  background-color: yellow !important;
+  padding: 2px 0 !important;
+  border-radius: 2px;
+}
+
+/* Scrollbar Styling */
+.analysis-panel::-webkit-scrollbar,
+.analysis-slide-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.analysis-panel::-webkit-scrollbar-track,
+.analysis-slide-panel::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.analysis-panel::-webkit-scrollbar-thumb,
+.analysis-slide-panel::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.analysis-panel::-webkit-scrollbar-thumb:hover,
+.analysis-slide-panel::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animations */
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0% { 
+    transform: scale(1); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); 
+  }
+  50% { 
+    transform: scale(1.02); 
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3); 
+  }
+  100% { 
+    transform: scale(1); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); 
+  }
+}
+
+/* Loading States */
+.pdf-loading, .page-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: #666;
+  font-style: italic;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 1rem;
+}
+
+.pdf-error {
+  text-align: center;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+.pdf-error h3 {
+  color: #dc3545;
+  margin-bottom: 1rem;
+}
+
+.troubleshooting-steps {
+  text-align: left;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 4px;
+  border-left: 4px solid #007bff;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.troubleshooting-steps ol {
+  margin: 0.5rem 0 0 1rem;
+}
+
+.troubleshooting-steps li {
+  margin: 0.25rem 0;
+  line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-content {
+    flex-direction: column;
+  }
+  
+  .left-panel, .pdf-fullpage {
+    height: 60vh;
+  }
+  
+  .right-panel, .analysis-slide-panel {
+    width: 100%;
+    height: 40vh;
+    position: relative;
+  }
+  
+  .analysis-slide-panel {
+    animation: none;
+  }
+  
+  .app-header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .app-header,
+  .instructions,
+  .analysis-panel,
+  .analysis-slide-panel,
+  .pdf-controls,
+  .highlight-status {
+    display: none !important;
+  }
+  
+  .app-content {
+    display: block;
+    overflow: visible;
+  }
+  
+  .left-panel, .pdf-fullpage {
+    height: auto;
+    overflow: visible;
+  }
+}
